@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UniGuide — Official College Information Desk</title>
+  <link rel="icon" type="image/png" href="/static/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Kanit:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="brand-logo-wrap">
+          <img src="/static/logo.png" alt="UniGuide logo" class="brand-logo" />
+        </span>
+        <span class="brand-mark">UniGuide</span>
+      </div>
+
+      <nav id="main-nav" class="topbar-nav hidden" aria-label="Primary">
+        <button type="button" class="nav-tab active" data-view="chat">Ask Desk</button>
+        <button type="button" class="nav-tab hidden" id="nav-admin-btn" data-view="admin">
+          Document Admin
+        </button>
+      </nav>
+
+      <div id="topbar-user" class="topbar-user hidden">
+        <span id="user-display" class="user-meta"></span>
+        <button type="button" id="logout-btn" class="btn-secondary btn-sm">Sign out</button>
+      </div>
+    </header>
+
+    <div id="config-banner" class="system-banner hidden" role="status">
+      <span id="config-banner-text"></span>
+    </div>
+
+    <!-- Sign-In & Introductory Workspace -->
+    <main id="auth-view" class="auth-shell">
+      <section class="hero-stage reveal-on-scroll">
+        <div class="hero-grid">
+          <div class="hero-intro">
+            <div class="hero-brand-row">
+              <span class="hero-logo-wrap">
+                <img src="/static/logo.png" alt="UniGuide logo" class="hero-logo" />
+              </span>
+              <div class="hero-kicker">UniGuide</div>
+            </div>
+            <h1 class="hero-title gradient-heading">
+              Official Admissions, Exam, Fee &amp; Placement Desk
+            </h1>
+            <p class="hero-lead">
+              Sign in to ask questions grounded strictly in verified college documents.
+              Every response cites its source document and page number. Questions are supported in
+              English, Kannada, and Hindi.
+            </p>
+
+            <div class="hero-highlights">
+              <div class="highlight-item">
+                <span class="highlight-label">Grounded Retrieval</span>
+                <span class="highlight-value">Document &amp; Page Citations</span>
+              </div>
+              <div class="highlight-item">
+                <span class="highlight-label">Languages</span>
+                <span class="highlight-value">English · ಕನ್ನಡ · हिन्दी</span>
+              </div>
+              <div class="highlight-item">
+                <span class="highlight-label">Safety Fallback</span>
+                <span class="highlight-value">Zero-Guessing Refusal</span>
+              </div>
+            </div>
+          </div>
+
+          <section class="auth-panel">
+            <div class="auth-tabs" role="tablist">
+              <button type="button" class="auth-tab active" data-auth-mode="login">Sign in</button>
+              <button type="button" class="auth-tab" data-auth-mode="register">Create student/parent account</button>
+            </div>
+
+            <form id="login-form" class="auth-form">
+              <label class="field">
+                <span>Email address</span>
+                <input type="email" id="login-email" required autocomplete="username" placeholder="name@uniguide.edu" />
+              </label>
+              <label class="field">
+                <span>Password</span>
+                <input type="password" id="login-password" required autocomplete="current-password" placeholder="Enter password" />
+              </label>
+              <div id="auth-error" class="form-error hidden" role="alert"></div>
+              <button type="submit" class="btn-primary">Sign in to UniGuide</button>
+            </form>
+
+            <form id="register-form" class="auth-form hidden">
+              <label class="field">
+                <span>Full name</span>
+                <input type="text" id="reg-name" required minlength="2" placeholder="Student or parent name" />
+              </label>
+              <label class="field">
+                <span>Email address</span>
+                <input type="email" id="reg-email" required autocomplete="email" placeholder="you@example.com" />
+              </label>
+              <label class="field">
+                <span>Password</span>
+                <input type="password" id="reg-password" required minlength="6" autocomplete="new-password" placeholder="Minimum 6 characters" />
+              </label>
+              <div id="reg-error" class="form-error hidden" role="alert"></div>
+              <button type="submit" class="btn-primary">Create account &amp; sign in</button>
+            </form>
+
+            <div class="demo-accounts">
+              <div class="demo-accounts-label">Evaluation accounts</div>
+              <div class="demo-account-list">
+                <button type="button" class="demo-fill-btn" data-email="student@uniguide.edu" data-pw="student123">
+                  Student: student@uniguide.edu
+                </button>
+                <button type="button" class="demo-fill-btn" data-email="parent@uniguide.edu" data-pw="parent123">
+                  Parent: parent@uniguide.edu
+                </button>
+                <button type="button" class="demo-fill-btn" data-email="admin@uniguide.edu" data-pw="admin123">
+                  Admin Staff: admin@uniguide.edu
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Horizontal Scrolling Marquee of Existing UniGuide Coverage -->
+        <div class="marquee-band" aria-label="Official document coverage">
+          <div class="marquee-track">
+            <span>Admissions Prospectus 2026-27</span>
+            <span class="marquee-sep">/</span>
+            <span>Fee Structure &amp; Refund Policy</span>
+            <span class="marquee-sep">/</span>
+            <span>Examination Rules &amp; Grading</span>
+            <span class="marquee-sep">/</span>
+            <span>Placement Brochure 2025-26</span>
+            <span class="marquee-sep">/</span>
+            <span>Scholarship &amp; Fee Circulars</span>
+            <span class="marquee-sep">/</span>
+            <span>Supplementary Exam Schedule</span>
+            <span class="marquee-sep">/</span>
+            <span>Library &amp; Campus Code</span>
+            <span class="marquee-sep">/</span>
+            <span>Admissions Prospectus 2026-27</span>
+            <span class="marquee-sep">/</span>
+            <span>Fee Structure &amp; Refund Policy</span>
+            <span class="marquee-sep">/</span>
+            <span>Examination Rules &amp; Grading</span>
+            <span class="marquee-sep">/</span>
+            <span>Placement Brochure 2025-26</span>
+            <span class="marquee-sep">/</span>
+            <span>Scholarship &amp; Fee Circulars</span>
+            <span class="marquee-sep">/</span>
+            <span>Supplementary Exam Schedule</span>
+            <span class="marquee-sep">/</span>
+            <span>Library &amp; Campus Code</span>
+            <span class="marquee-sep">/</span>
+          </div>
+          <div class="marquee-track marquee-track-scroll" id="scroll-marquee-secondary">
+            <span>English · ಕನ್ನಡ · हिन्दी</span>
+            <span class="marquee-sep">·</span>
+            <span>Verified Source Citations</span>
+            <span class="marquee-sep">·</span>
+            <span>Page-Number Grounding</span>
+            <span class="marquee-sep">·</span>
+            <span>Plain Not-Found Fallback</span>
+            <span class="marquee-sep">·</span>
+            <span>Role-Gated Document Library</span>
+            <span class="marquee-sep">·</span>
+            <span>English · ಕನ್ನಡ · हिन्दी</span>
+            <span class="marquee-sep">·</span>
+            <span>Verified Source Citations</span>
+            <span class="marquee-sep">·</span>
+            <span>Page-Number Grounding</span>
+            <span class="marquee-sep">·</span>
+            <span>Plain Not-Found Fallback</span>
+            <span class="marquee-sep">·</span>
+            <span>Role-Gated Document Library</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Chat Workspace -->
+    <main id="chat-view" class="workspace hidden">
+      <aside class="sidebar" aria-label="Reference documents and sample queries">
+        <div class="sidebar-block">
+          <div class="sidebar-label">Indexed Official Documents</div>
+          <ul id="sidebar-doc-list" class="doc-ref-list"></ul>
+        </div>
+
+        <div class="sidebar-block">
+          <div class="sidebar-label">Sample Queries</div>
+          <div class="sample-query-list">
+            <button type="button" class="sample-query-btn" data-query="What is the annual tuition fee for B.E. under KCET and COMEDK quotas, and what is the refund policy if I cancel 10 days after the last date?">
+              KCET &amp; COMEDK tuition fees and refund slab
+            </button>
+            <button type="button" class="sample-query-btn" data-query="What is the minimum attendance required for exams, and what are the revaluation fees and deadline?">
+              Exam attendance rule &amp; revaluation process
+            </button>
+            <button type="button" class="sample-query-btn" data-query="What were the 2025-26 placement rate, highest package, and the Dream Offer upgrade rule?">
+              Placement statistics &amp; Dream Offer policy
+            </button>
+            <button type="button" class="sample-query-btn" data-query="ಪರೀಕ್ಷೆಗೆ ಹಾಜರಾಗಲು ಕನಿಷ್ಠ ಹಾಜರಾತಿ ಶೇಕಡಾವಾರು ಎಷ್ಟು ಮತ್ತು ಮರುಮೌಲ್ಯಮಾಪನ ಶುಲ್ಕ ಎಷ್ಟು?">
+              Kannada: Attendance &amp; revaluation query
+            </button>
+            <button type="button" class="sample-query-btn" data-query="बी.ई. केसीईटी और कॉमेडके कोटा की वार्षिक ट्यूशन फीस कितनी है?">
+              Hindi: KCET &amp; COMEDK tuition fee query
+            </button>
+            <button type="button" class="sample-query-btn sample-out-of-scope" data-query="What are the campus swimming pool timings and monthly membership fees?">
+              Out-of-scope check: Swimming pool timings
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <section class="chat-stage">
+        <div class="chat-toolbar">
+          <div class="chat-toolbar-info">
+            Answers are strictly restricted to indexed college documents. Unsupported questions return a plain refusal.
+          </div>
+          <button type="button" id="clear-chat-btn" class="btn-secondary btn-sm">Clear thread</button>
+        </div>
+
+        <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+
+        <form id="chat-form" class="chat-composer">
+          <textarea
+            id="chat-input"
+            rows="2"
+            placeholder="Ask about admissions, fees, exam rules, circulars, or placements (English, ಕನ್ನಡ, हिन्दी)..."
+            required
+          ></textarea>
+          <div class="composer-actions">
+            <span id="chat-status" class="composer-status"></span>
+            <button type="submit" id="chat-submit-btn" class="btn-primary">Ask question</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <!-- Admin Workspace -->
+    <main id="admin-view" class="admin-workspace hidden">
+      <section class="admin-panel reveal-on-scroll">
+        <div class="admin-header-row">
+          <div>
+            <h1 class="admin-title gradient-heading">Document Upload &amp; Index Management</h1>
+            <p class="admin-sub">
+              Upload official PDF, TXT, or Markdown records. Documents are extracted page-by-page, chunked, and embedded into the vector index.
+            </p>
+          </div>
+          <button type="button" id="reindex-pending-btn" class="btn-secondary">
+            Reindex pending documents
+          </button>
+        </div>
+
+        <form id="upload-form" class="upload-bar">
+          <label class="field">
+            <span>Document file (PDF, TXT, MD)</span>
+            <input type="file" id="upload-file" accept=".pdf,.txt,.md" required />
+          </label>
+          <label class="field">
+            <span>Document title</span>
+            <input type="text" id="upload-title" placeholder="e.g., Hostel Fee Revision Circular 2026" />
+          </label>
+          <label class="field">
+            <span>Category</span>
+            <select id="upload-category">
+              <option value="Admissions">Admissions</option>
+              <option value="Fees">Fees</option>
+              <option value="Examinations">Examinations</option>
+              <option value="Placements">Placements</option>
+              <option value="Circulars">Circulars</option>
+              <option value="General">General</option>
+            </select>
+          </label>
+          <div class="upload-submit-wrap">
+            <button type="submit" id="upload-submit-btn" class="btn-primary">Upload &amp; index</button>
+          </div>
+        </form>
+        <div id="upload-status" class="upload-status hidden" role="status"></div>
+      </section>
+
+      <section class="admin-panel reveal-on-scroll">
+        <div class="library-header-row">
+          <h2 class="library-title">Document Library</h2>
+          <span id="library-summary" class="library-summary"></span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>Document</th>
+                <th>Category</th>
+                <th>Pages</th>
+                <th>Chunks</th>
+                <th>Status</th>
+                <th>Origin</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-doc-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
